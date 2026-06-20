@@ -1,0 +1,9 @@
+# Cloudflare Pages configuration — Vectis Cloud placeholder/landing site
+# Static only (no build step). Deploy:
+#   npx wrangler pages deploy public --project-name=vectiscloud
+# Then bind the custom domain vectiscloud.com (+ www) to the Pages project in
+# the Cloudflare dashboard (or `wrangler pages domain add`); CF creates the
+# proxied DNS record automatically. The zone is already on CF nameservers.
+name = "vectiscloud"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vectis Cloud — Managed email, hosted by us</title>
+  <meta name="description" content="Vectis Cloud is the fully-managed, hosted edition of Vectis Mail — the self-hosted email platform. We run the servers, deliverability and IP reputation for you. Coming soon." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vectiscloud.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vectis Cloud — Managed email, hosted by us" />
+  <meta property="og:description" content="The fully-managed, hosted edition of Vectis Mail. We run the servers, deliverability and IP reputation for you. Coming soon." />
+  <meta property="og:url" content="https://vectiscloud.com/" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/png" href="/brand/logos/vectis-mail-wings.png" />
+  <link rel="preload" href="/brand/fonts/Inter-VariableFont_opsz_wght.woff2" as="font" type="font/woff2" crossorigin />
+
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('/brand/fonts/Inter-VariableFont_opsz_wght.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+      font-style: normal;
+    }
+
+    :root {
+      --vm-blue: #1FB7FF;       /* Electric Blue — primary brand */
+      --vm-cyan: #26C2F6;       /* Cyan Edge — links, glows */
+      --vm-deep-blue: #0A3A5A;
+      --vm-bg-dark: #0C0C0D;    /* brand black */
+      --vm-bg-card: #1A1E22;    /* graphite */
+      --vm-border: #2C3238;     /* slate divider */
+      --vm-text: #E8EAED;
+      --vm-text-dim: #9AA0AA;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: var(--font);
+      background: var(--vm-bg-dark);
+      color: var(--vm-text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient electric-blue splash, echoing the Vectis Mail hero */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(900px 520px at 50% -10%, rgba(31, 183, 255, 0.16), transparent 70%),
+        radial-gradient(700px 480px at 85% 110%, rgba(38, 194, 246, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      gap: 1.6rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+    .brand img { width: 44px; height: 44px; }
+    .brand .wordmark {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand .wordmark .cloud { color: var(--vm-blue); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--vm-cyan);
+      border: 1px solid var(--vm-border);
+      background: rgba(31, 183, 255, 0.06);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--vm-blue);
+      box-shadow: 0 0 10px var(--vm-blue);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      background: linear-gradient(180deg, #ffffff 0%, #cfd4da 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p.lead {
+      font-size: clamp(1.02rem, 2.4vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--vm-text-dim);
+      max-width: 56ch;
+    }
+    p.lead strong { color: var(--vm-text); font-weight: 600; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+      margin-top: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 0.8rem 1.4rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .btn-primary {
+      background: var(--vm-blue);
+      color: #04141f;
+      box-shadow: 0 6px 24px rgba(31, 183, 255, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(31, 183, 255, 0.42); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--vm-text);
+      border: 1px solid var(--vm-border);
+    }
+    .btn-ghost:hover { border-color: var(--vm-blue); color: var(--vm-blue); }
+
+    /* Waitlist form */
+    .waitlist { width: 100%; max-width: 30rem; margin-top: 0.4rem; }
+    .waitlist-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .waitlist input[type="email"] {
+      flex: 1 1 16rem;
+      min-width: 0;
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--vm-text);
+      background: var(--vm-bg-card);
+      border: 1px solid var(--vm-border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      outline: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .waitlist input[type="email"]::placeholder { color: var(--vm-text-dim); }
+    .waitlist input[type="email"]:focus {
+      border-color: var(--vm-blue);
+      box-shadow: 0 0 0 3px rgba(31, 183, 255, 0.18);
+    }
+    .waitlist .btn-primary { flex: 0 0 auto; cursor: pointer; border: none; }
+    .waitlist-note {
+      margin-top: 0.7rem;
+      font-size: 0.82rem;
+      color: var(--vm-text-dim);
+      min-height: 1.2em;
+    }
+    .waitlist-note.ok { color: var(--vm-green); }
+    .waitlist-note.err { color: #ff8080; }
+    .waitlist[data-done="true"] .waitlist-row { display: none; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      text-align: center;
+      padding: 1.6rem 1.5rem;
+      border-top: 1px solid var(--vm-border);
+      color: var(--vm-text-dim);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--vm-text-dim); text-decoration: none; }
+    footer a:hover { color: var(--vm-blue); }
+    footer .sep { margin: 0 0.5rem; opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <img src="/brand/logos/vectis-mail-wings.png" alt="Vectis" width="44" height="44" />
+      <span class="wordmark">Vectis <span class="cloud">Cloud</span></span>
+    </div>
+
+    <span class="eyebrow"><span class="dot"></span> Coming soon</span>
+
+    <h1>Managed email, hosted by us.</h1>
+
+    <p class="lead">
+      Vectis Cloud is the fully-managed, hosted edition of
+      <strong>Vectis Mail</strong> &mdash; our self-hosted email platform for
+      mailboxes, a sending API, webhooks and spam filtering on one stack.
+      With Vectis Cloud, <strong>we run the servers, the deliverability and the
+      IP reputation</strong>, so you don&rsquo;t have to.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://vectismail.com/">Explore Vectis Mail &rarr;</a>
+    </div>
+
+    <form class="waitlist" id="waitlist" novalidate>
+      <div class="waitlist-row">
+        <input type="email" name="email" id="wl-email" placeholder="you@company.com" autocomplete="email" required aria-label="Email address" />
+        <button type="submit" class="btn btn-primary" id="wl-submit">Notify me</button>
+      </div>
+      <p class="waitlist-note" id="wl-note" role="status" aria-live="polite">Be first to know when Vectis Cloud opens. No spam, one email.</p>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('waitlist');
+      var input = document.getElementById('wl-email');
+      var btn = document.getElementById('wl-submit');
+      var note = document.getElementById('wl-note');
+      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function setNote(msg, cls) {
+        note.textContent = msg;
+        note.className = 'waitlist-note' + (cls ? ' ' + cls : '');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = (input.value || '').trim();
+        if (!EMAIL_RE.test(email) || email.length > 254) {
+          setNote('Please enter a valid email address.', 'err');
+          input.focus();
+          return;
+        }
+        btn.disabled = true;
+        setNote('Adding you…', '');
+        fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        }).then(function (r) {
+          if (r.ok) {
+            form.setAttribute('data-done', 'true');
+            setNote('You’re on the list — we’ll be in touch when Vectis Cloud opens.', 'ok');
+          } else {
+            btn.disabled = false;
+            setNote('Something went wrong — please try again, or reach us via vectismail.com/contact.', 'err');
+          }
+        }).catch(function () {
+          btn.disabled = false;
+          setNote('Network error — please try again, or reach us via vectismail.com/contact.', 'err');
+        });
+      });
+    })();
+  </script>
+
+  <footer>
+    <span>&copy; 2026 Veltara Works&trade;. All rights reserved.</span>
+    <span class="sep">&middot;</span>
+    <a href="https://vectismail.com/">Vectis Mail</a>
+    <span class="sep">&middot;</span>
+    <a href="https://vectismail.com/contact/">Contact</a>
+  </footer>
+</body>
+</html>
