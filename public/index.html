@@ -87,7 +87,7 @@
       gap: 0.85rem;
       margin-bottom: 0.5rem;
     }
-    .brand img { width: 44px; height: 44px; }
+    .brand img { width: 52px; height: 52px; object-fit: contain; display: block; }
     .brand .wordmark {
       font-size: 1.5rem;
       font-weight: 700;
@@ -95,36 +95,44 @@
     }
     .brand .wordmark .cloud { color: var(--vm-blue); }
 
-    .eyebrow {
-      display: inline-flex;
+    /* Prominent "Coming soon" hero */
+    h1.coming-soon {
+      display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--vm-cyan);
-      border: 1px solid var(--vm-border);
-      background: rgba(31, 183, 255, 0.06);
-      border-radius: 999px;
-      padding: 0.4rem 0.9rem;
-    }
-    .eyebrow .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--vm-blue);
-      box-shadow: 0 0 10px var(--vm-blue);
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      justify-content: center;
+      gap: 0.7rem;
+      font-size: clamp(3rem, 10vw, 5.6rem);
       font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      max-width: 18ch;
-      background: linear-gradient(180deg, #ffffff 0%, #cfd4da 100%);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 0%, #c6ccd4 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+    }
+    h1.coming-soon .dot {
+      flex: 0 0 auto;
+      width: 0.62em; height: 0.62em; border-radius: 50%;
+      background: var(--vm-blue);
+      box-shadow: 0 0 18px 2px rgba(31, 183, 255, 0.75);
+      -webkit-text-fill-color: initial;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.82); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      h1.coming-soon .dot { animation: none; }
+    }
+
+    /* Tagline, now supporting the hero rather than being it */
+    .subtitle {
+      font-size: clamp(1.25rem, 3.4vw, 1.8rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--vm-cyan);
+      margin-top: -0.4rem;
     }
 
     p.lead {
@@ -222,13 +230,13 @@
 <body>
   <main>
     <div class="brand">
-      <img src="/brand/logos/vectis-mail-wings.png" alt="Vectis" width="44" height="44" />
+      <img src="/brand/logos/vectis-mail-wings-padded.png" alt="Vectis" width="52" height="52" />
       <span class="wordmark">Vectis <span class="cloud">Cloud</span></span>
     </div>
 
-    <span class="eyebrow"><span class="dot"></span> Coming soon</span>
+    <h1 class="coming-soon"><span class="dot"></span>Coming soon</h1>
 
-    <h1>Managed email, hosted by us.</h1>
+    <p class="subtitle">Managed email, hosted by us.</p>
 
     <p class="lead">
       Vectis Cloud is the fully-managed, hosted edition of
@@ -295,7 +303,7 @@
   </script>
 
   <footer>
-    <span>&copy; 2026 Veltara Works&trade;. All rights reserved.</span>
+    <span>&copy; 2026 <a href="https://veltaraworks.com/">Veltara Works&trade;</a>. All rights reserved.</span>
     <span class="sep">&middot;</span>
     <a href="https://vectismail.com/">Vectis Mail</a>
     <span class="sep">&middot;</span>
